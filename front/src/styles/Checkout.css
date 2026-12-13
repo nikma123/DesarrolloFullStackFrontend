@@ -1,0 +1,15 @@
+.banner { border: 1px solid #222; background: #f4f4f4; padding: 10px; margin-bottom: 16px; }
+.checkout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+.box { border: 1px solid #222; padding: 16px; }
+section.box { flex: 2; min-width: 320px; overflow-x: auto; }
+.summary { flex: 1; min-width: 240px; background: #f4f4f4; }
+.title, .line { display: flex; justify-content: space-between; align-items: center; }
+.row { display: grid; grid-template-columns: 60px minmax(180px, 1fr) 100px 80px 80px;
+    align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #ccc; }
+.row img { width: 50px; border: 1px solid #222; }
+.head { font-size: 12px; color: #666; }
+.qty { display: flex; gap: 8px; align-items: center; }
+.total { border-top: 1px solid #222; padding-top: 12px; font-size: 22px; font-weight: bold; }
+.summary label { display: block; background: #fff; border: 1px solid #222; padding: 8px; margin-bottom: 8px; }
+.checkout button { font: inherit; border: 1px solid #222; background: #fff; padding: 4px 8px; cursor: pointer; }
+.checkout .pay { width: 100%; padding: 12px; background: #000; color: #fff; }
