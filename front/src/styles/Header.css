@@ -1,5 +1,16 @@
-.header { background: linear-gradient(90deg, #1f2a44, #3b4a75); gap: 16px; }
-.header .search { max-width: 360px; }
-.header .nav-link { transition: transform 0.2s; }
-.header .nav-link:hover { transform: translateY(-2px); }
-.header .nav-link.active { border-bottom: 2px solid #ffc107; }
+.header {
+    background: linear-gradient(90deg, #1f2a44, #3b4a75);
+    gap: 16px;
+}
+.header .search {
+    max-width: 360px;
+}
+.header .nav-link {
+    transition: transform 0.2s;
+}
+.header .nav-link:hover {
+    transform: translateY(-2px);
+}
+.header .nav-link.active {
+    border-bottom: 2px solid #ffc107;
+}
