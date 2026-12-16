@@ -15,8 +15,8 @@ export default function App() {
         <CartProvider>
             <BrowserRouter>
                 <Routes>
-                    <Route path="/" element={<Landing/>} />
                     <Route element={<Layout />}>
+                        <Route path="/" element={<Landing/>} />
                         <Route path="/home" element={<Home />} />
                         <Route path="/libro/:id" element={<BookDetail />} />
                         <Route path="/checkout" element={<Checkout />} />

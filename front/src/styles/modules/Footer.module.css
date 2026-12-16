@@ -1,0 +1,87 @@
+@font-face {
+    font-family: PieRelatosTexto;
+    src: url('../../assets/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 1000;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: PieRelatosMarca;
+    src: url('../../assets/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+footer.pie {
+    --color-pie: var(--tinta, #1f2a44);
+    --acento-pie: var(--acento, #3b4a75);
+    background: #fcf9f2;
+    color: var(--color-pie);
+    border-top: 1px solid #e4dfd5;
+    font: 1rem/1.55 PieRelatosTexto, sans-serif;
+}
+
+.contenido, .lista {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2vw;
+}
+
+.contenido {
+    width: min(88%, 1264px);
+    min-height: 86px;
+    margin: auto;
+    justify-content: space-between;
+}
+
+.pie .marca {
+    padding: 6px 0 0 54px;
+    background: url('../../assets/marca.svg') left center / 45px auto no-repeat;
+    color: inherit;
+    font: 650 1.75rem/1.5 PieRelatosMarca, Georgia, serif;
+    letter-spacing: -.05em;
+    text-decoration: none;
+}
+
+.pie .menu { display: block; width: auto; font: inherit; }
+.lista { margin: 0; padding: 0; list-style: none; }
+
+.pie .menu .enlace {
+    display: inline-block;
+    padding: 5px 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 550;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.pie .menu .enlace:hover,
+.pie .menu .enlace[aria-current] {
+    color: var(--acento-pie);
+    border-color: currentColor;
+}
+
+.pie a:focus-visible {
+    outline: 3px solid var(--acento-pie);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+@media (max-width: 1050px) {
+    .contenido { gap: 12px; padding-block: 16px; }
+    .pie .menu { width: 100%; }
+    .lista { justify-content: space-between; }
+}
+
+@media (max-width: 760px) {
+    .pie .marca { font-size: 1.28rem; background-size: 30px; padding-left: 36px; }
+    .pie .menu { font-size: .85rem; }
+}
+
+@media (max-width: 400px) {
+    .contenido { width: 92%; }
+    .pie .menu { font-size: .77rem; }
+    .lista { gap: 4px; }
+}
