@@ -9,6 +9,7 @@ import LogIn from "./pages/LogIn.jsx";
 import Profile from './pages/Profile';
 import AuthGuard from "./guards/AuthGuard.jsx";
 import Landing from "./pages/Landing.jsx";
+import ProtectedRoute from "./routes/ProtectedRoute.jsx";
 
 export default function App() {
     return (
@@ -19,8 +20,10 @@ export default function App() {
                     <Route element={<Layout />}>
                         <Route path="/home" element={<Home />} />
                         <Route path="/libro/:id" element={<BookDetail />} />
-                        <Route path="/checkout" element={<Checkout />} />
                         <Route path="/carrito" element={<Cart />} />
+                        <Route element={<ProtectedRoute />}>
+                            <Route path="/checkout" element={<Checkout />} />
+                        </Route>
                         <Route path="/login" element={<LogIn/>} />
 
                         <Route element={<AuthGuard />}>

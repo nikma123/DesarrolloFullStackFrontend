@@ -2,14 +2,15 @@ import {Link, useNavigate} from "react-router-dom";
 import { useCart } from '../context/CartContext';
 import '../styles/Cart.css';
 import CartItem from '../components/layout/CartItem.jsx';
+import { useAuth } from '../context/AuthContext';
 const SHIPPING = 5;
+
 
 export default function Cart() {
     const { cart, cartCount, subtotal, clearCart  } = useCart();
     const navigate = useNavigate();
-    const isLoggedIn = true; // TEMPORAL: luego vendrá del AuthContext
-
-    const pay = () => navigate(isLoggedIn ? '/checkout' : '/login');
+    const { user } = useAuth();
+    const pay = () => navigate(user ? '/checkout' : '/login');
 
     if (cart.length === 0)
         return (
