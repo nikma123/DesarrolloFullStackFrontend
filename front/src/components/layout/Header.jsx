@@ -1,39 +1,60 @@
-import {Link, NavLink, useLocation, useNavigate, useSearchParams} from 'react-router-dom';
-import {useCart} from "../../context/CartContext.jsx";
-import '../../styles/Header.css'
+import React from 'react';
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useCart } from '../../context/CartContext.jsx';
+import styles from '../../styles/modules/Header.module.css';
+import { rutas } from '../../utils/const.js';
 
-export default function Header() {
-    const {cartCount} = useCart();
+
+export default function Header({ sesion = false }) {
+    const { cartCount } = useCart();
+    const { pathname, hash } = useLocation();
     const [params] = useSearchParams();
-    const {pathname} = useLocation();
     const navigate = useNavigate();
-    const query = pathname === '/home' ? params.get('libro') || '' : '';
+    const enCatalogo = pathname === '/home';
+    const query = enCatalogo ? params.get('libro') ?? '' : '';
 
     function searchByTitle(event) {
         const value = event.target.value;
-        // Se concatena el texto con Home mediante la URL: por ejemplo, /home?libro=ceniza.
-        const search = value ? new URLSearchParams({libro: value}).toString() : '';
-        // En el catálogo se remplaza la URL para que cada tecla no cree una entrada en el historial y permita volver atras sin que se borre el filtro.
-        navigate({pathname: '/home', search}, {replace: pathname === '/home'});
+        const filtros = new URLSearchParams(enCatalogo ? params : '');
+
+        if (value) filtros.set('libro', value);
+        else filtros.delete('libro');
+
+        navigate(
+            { pathname: '/home', search: filtros.toString() },
+            { replace: enCatalogo }
+        );
     }
 
     return (
-        <header className="header navbar navbar-expand-lg navbar-dark sticky-top px-4">
-            <Link to="/home" className="navbar-brand fw-bold">📚 Relatos de Papel</Link>
-            <input type="search" className="form-control rounded-pill search" aria-label="Buscar por título"
-                   placeholder="Buscar por título" value={query} onChange={searchByTitle} />
-            <nav className="navbar-nav flex-row flex-wrap gap-3 ms-auto">
-                <NavLink className="nav-link" to="/home">Catálogo</NavLink>
-                {/* <NavLink className="nav-link" to="/biblioteca">Biblioteca</NavLink> */}
-                {/* <NavLink className="nav-link" to="/pedidos">Mis Pedidos</NavLink> */}
-                <NavLink className="nav-link" to="/carrito" aria-label="Carrito">
-                    <i className="bi bi-cart3 fs-5"></i>{' '}
-                    {cartCount > 0 && <span key={cartCount} className="badge bg-warning text-dark pop">{cartCount}</span>}
-                </NavLink>
-                <Link className="nav-link" to="/login" aria-label="Iniciar sesión">
-                    <i className="bi bi-person-circle fs-5"></i>
-                </Link>
-            </nav>
+        <header className={styles.barra}>
+            <div className={styles.fila}>
+                <Link to="/" className={styles.marca}>Relatos de Papel</Link>
+
+                <nav className={styles.menu} aria-label="Principal">
+                    {rutas.map(([ruta, texto]) => (
+                        <Link key={ruta} to={ruta}
+                              aria-current={ruta === pathname + hash ? (hash ? 'location' : 'page') : undefined}>
+                            {texto}
+                        </Link>
+                    ))}
+                </nav>
+
+                <input type="search" className={styles.buscador}
+                       aria-label="Buscar por título" placeholder="Buscar por título"
+                       value={query} onChange={searchByTitle} />
+
+                <div className={styles.acciones}>
+                    <NavLink to="/carrito" className={styles.carrito}
+                             aria-label={cartCount > 0 ? `Carrito (${cartCount})` : 'Carrito'}>
+                        {cartCount > 0 && (
+                            <span key={cartCount} className={styles.contador}>{cartCount}</span>
+                        )}
+                    </NavLink>
+                    <NavLink to={sesion ? '/perfil' : '/login'} className={styles.cuenta}
+                             aria-label={sesion ? 'Mi perfil' : 'Iniciar sesión'} />
+                </div>
+            </div>
         </header>
     );
 }
