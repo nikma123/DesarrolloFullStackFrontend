@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLogin } from '../hooks/useLogin';
+import '../styles/LogIn.css';
 
 export default function LogIn() {
     const [email, setEmail] = useState('');
