@@ -1,11 +1,11 @@
 import {Link, useNavigate} from "react-router-dom";
 import { useCart } from '../context/CartContext';
 import '../styles/Cart.css';
-
+import CartItem from '../components/layout/CartItem.jsx';
 const SHIPPING = 5;
 
 export default function Cart() {
-    const { cart, cartCount, subtotal, changeQuantity, removeFromCart, clearCart } = useCart();
+    const { cart, cartCount, subtotal, clearCart  } = useCart();
     const navigate = useNavigate();
     const isLoggedIn = true; // TEMPORAL: luego vendrá del AuthContext
 
@@ -32,24 +32,7 @@ export default function Cart() {
                     </div>
 
                     {cart.map((item) => (
-                        <article key={item.id} className="card card-anim flex-row align-items-center gap-3 p-3 mb-3">
-                            <img src={item.cover} alt={item.title} width="70" className="rounded" />
-                            <div className="flex-grow-1">
-                                <strong>{item.title}</strong>
-                                <div className="text-muted">{item.author}</div>
-                                <div className="btn-group btn-group-sm mt-2">
-                                    <button className="btn btn-outline-dark" onClick={() => changeQuantity(item.id, -1)}>-</button>
-                                    <span className="btn border-dark">{item.quantity}</span>
-                                    <button className="btn btn-outline-dark" onClick={() => changeQuantity(item.id, 1)}>+</button>
-                                </div>
-                            </div>
-                            <div className="text-end">
-                                <button className="btn" onClick={() => removeFromCart(item.id)} aria-label="Eliminar">
-                                    <i className="bi bi-trash text-danger fs-5"></i>
-                                </button>
-                                <div className="fw-bold">${(item.price * item.quantity).toFixed(2)}</div>
-                            </div>
-                        </article>
+                        <CartItem key={item.id} item={item} />
                     ))}
                 </section>
 
