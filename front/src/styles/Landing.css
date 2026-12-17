@@ -26,7 +26,7 @@
   --acento: #3b4a75;
   --degradado: linear-gradient(90deg, var(--tinta), var(--acento));
   --margen-ancla: 25px;
-  background: #fcf9f2;
+  background: var(--crema);
   color: var(--tinta);
   font: 1rem/1.55 RPTexto, sans-serif;
 }
@@ -99,8 +99,8 @@
 
 .landing__seccion--nosotros { background: var(--degradado); color: white; }
 
-.landing__seccion--preguntas .landing__pregunta { border-top: 1px solid #e4dfd5; }
-.landing__enunciado { padding: 18px 0; font-weight: 600; cursor: pointer; }
+.landing__seccion--preguntas .landing__pregunta { border-top: 1px solid var(--arena); }
+.landing__enunciado { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: 1.05rem; font-weight: 600; cursor: pointer; list-style: none; }
 .landing__respuesta { max-width: 26em; margin: 0 0 28px; }
 
 .landing__enlace-catalogo:focus-visible,
@@ -124,3 +124,12 @@
 
 
 
+
+/* Coherencia visual: dorado solo como detalle decorativo y desplegables de preguntas frecuentes */
+.landing__etiqueta::before { border-color: var(--dorado); }
+.landing__seccion--preguntas .landing__pregunta:last-child { border-bottom: 1px solid var(--arena); }
+.landing__enunciado::-webkit-details-marker { display: none; }
+.landing__enunciado::after { content: "+"; color: var(--dorado); font-size: 1.6rem; font-weight: 400; line-height: 1; }
+.landing__pregunta[open] .landing__enunciado::after { content: "\2212"; }
+.landing__enunciado:hover { color: var(--acento); }
+.landing__respuesta { color: var(--texto-suave); line-height: 1.65; }
