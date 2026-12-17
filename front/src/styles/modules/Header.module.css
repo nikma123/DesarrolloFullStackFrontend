@@ -19,8 +19,8 @@
     top: 0;
     z-index: 1020;
     color: var(--tinta);
-    background: #fcf9f2;
-    border-bottom: 1px solid #e4dfd5;
+    background: var(--crema);
+    border-bottom: 1px solid var(--arena);
     font: 1rem/1.55 RelatosTexto, sans-serif;
 }
 
@@ -65,7 +65,8 @@
     color: inherit;
     font: inherit;
 }
-.buscador::placeholder { color: #58647a; }
+.buscador::placeholder { color: var(--texto-suave); }
+.buscador:hover, .buscador:focus { border-color: var(--acento); }
 
 .acciones { gap: .5rem; }
 .acciones a {
@@ -84,7 +85,7 @@
     left: 55%;
     padding: 0 6px;
     border-radius: 1rem;
-    background: linear-gradient(90deg, #1f2a44, #3b4a75);
+    background: var(--tinta);
     color: white;
     font: 700 .8rem/1.55 RelatosTexto, sans-serif;
 }

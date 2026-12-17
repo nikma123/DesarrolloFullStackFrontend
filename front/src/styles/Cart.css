@@ -1,10 +1,15 @@
-.empty { max-width: 420px;
+/* Carrito vacío. El resto del carrito y del checkout se estiliza con el tema de Bootstrap en index.css. */
+.empty {
+    max-width: 420px;
     margin: 60px auto;
     padding: 40px;
     background: #fff;
+    border: 1px solid var(--arena);
     border-radius: 16px;
+    box-shadow: var(--sombra-suave);
 }
 .empty i {
     font-size: 80px;
-    color: #3b4a75;
+    color: var(--acento);
 }
+.empty h2 { margin-top: .5rem; }

@@ -1,10 +1,172 @@
-body { margin: 0; background: #faf7f2; }
+/* ===== Variables de diseño compartidas =====
+   --tinta y --acento ya existían en Landing, Header, Footer y Login (mismos valores).
+   Aquí se declaran en :root para que cualquier vista las reutilice. */
+:root {
+  --tinta: #1f2a44;
+  --acento: #3b4a75;
+  --crema: #faf7ef;
+  --dorado: #b68a47;        /* solo acento decorativo */
+  --arena: #dcd8ce;         /* bordes y separadores */
+  --texto-suave: #58647a;   /* texto secundario, contraste AA sobre crema y blanco */
+  --borde-campo: #8793ab;   /* bordes de campos de formulario */
+  --radio-tarjeta: 14px;
+  --radio-campo: .65rem;
+  --sombra-suave: 0 1px 3px rgba(31, 42, 68, .08);
+  --sombra-hover: 0 6px 18px rgba(31, 42, 68, .1);
+  --fuente-texto: RPTexto, system-ui, sans-serif;
+  --fuente-titulo: RPLibro, Georgia, serif;
+
+  /* Bootstrap leído desde sus propias variables: el tema se aplica sin tocar el JSX */
+  --bs-body-font-family: var(--fuente-texto);
+  --bs-body-color: var(--tinta);
+  --bs-body-color-rgb: 31, 42, 68;
+  --bs-secondary-rgb: 88, 100, 122;
+  --bs-dark-rgb: 31, 42, 68;
+  --bs-border-color: var(--arena);
+  --bs-link-color: var(--acento);
+  --bs-link-color-rgb: 59, 74, 117;
+  --bs-link-hover-color: var(--tinta);
+  --bs-link-hover-color-rgb: 31, 42, 68;
+  --bs-box-shadow-sm: var(--sombra-suave);
+}
+
+body { margin: 0; background: var(--crema); }
 #root { width: 100%; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; padding: 24px; animation: fadeIn 0.4s; }
-button { transition: transform 0.15s, box-shadow 0.15s; }
-button:hover { transform: translateY(-2px); box-shadow: 0 4px 10px #0003; }
-.card-anim { transition: transform 0.2s, box-shadow 0.2s; animation: fadeIn 0.4s; }
-.card-anim:hover { transform: translateY(-4px); box-shadow: 0 8px 20px #0002; }
+
+/* ===== Base común a las vistas internas ===== */
+main a { text-underline-offset: .2em; }
+/* Alinea el contenido con Header, Footer y Landing (88% del viewport, máx. 1264px). main aporta 24px de padding por lado y .container 12px. */
+main .container { width: min(calc(88% + 66px), 1288px); max-width: none; }
+@media (max-width: 760px) { main .container { width: auto; margin-inline: calc(4vw - 36px); } }  /* Header usa 92% aquí */
+
+main :is(h1, h2, h3, h4, h5) {
+  font-family: var(--fuente-titulo);
+  font-weight: 520;
+  letter-spacing: -.02em;
+}
+main h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.1; letter-spacing: -.04em; }
+/* Home y BookDetail fijan Georgia con un style en línea; se sustituye por Newsreader sin tocar el JSX */
+main h1[style*="Georgia"] { font-family: var(--fuente-titulo) !important; }
+
+main hr { border-color: var(--arena); opacity: 1; }
+main .btn-link { color: var(--acento); }
+main .btn-link:hover { color: var(--tinta); }
+
+/* Botones: azul tinta como principal, contorno como secundario. Pagar (btn-danger) también es principal. */
+main .btn {
+  --bs-btn-border-radius: 2rem;
+  --bs-btn-font-weight: 600;
+  font-family: var(--fuente-texto);
+}
+main .btn-group > .btn, main .btn-group-sm > .btn { --bs-btn-border-radius: .4rem; }
+main .btn-dark, main .btn-danger {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--tinta);
+  --bs-btn-border-color: var(--tinta);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--acento);
+  --bs-btn-hover-border-color: var(--acento);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--acento);
+  --bs-btn-active-border-color: var(--acento);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--texto-suave);
+  --bs-btn-disabled-border-color: var(--texto-suave);
+}
+main .btn-outline-dark {
+  --bs-btn-color: var(--tinta);
+  --bs-btn-border-color: var(--tinta);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--tinta);
+  --bs-btn-hover-border-color: var(--tinta);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--tinta);
+  --bs-btn-active-border-color: var(--tinta);
+  --bs-btn-disabled-color: var(--texto-suave);
+  --bs-btn-disabled-border-color: var(--arena);
+}
+main .btn:focus-visible,
+main .form-control:focus,
+main .form-select:focus { outline: 3px solid var(--acento); outline-offset: 2px; box-shadow: none; }
+
+/* Campos de formulario (Login mantiene los suyos, con más especificidad) */
+main .form-control, main .form-select {
+  border-color: var(--borde-campo);
+  border-radius: var(--radio-campo);
+  color: var(--tinta);
+}
+main .form-control:focus, main .form-select:focus { border-color: var(--acento); }
+main .form-label { font-weight: 600; font-size: .92rem; }
+
+/* Tarjetas (carrito y checkout). border-0 de Bootstrap usa !important: el contorno se dibuja con outline. */
+main .card {
+  --bs-card-bg: #fff;
+  --bs-card-border-color: var(--arena);
+  --bs-card-border-radius: var(--radio-tarjeta);
+  --bs-card-inner-border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-suave);
+}
+main .card.border-0 { outline: 1px solid var(--arena); outline-offset: -1px; }
+main .alert-info {
+  --bs-alert-bg: #eef1f8;
+  --bs-alert-border-color: var(--arena);
+  --bs-alert-color: var(--tinta);
+}
+
+/* Interacciones discretas: antes todos los botones se elevaban con una sombra fuerte */
+button { transition: background-color .15s, border-color .15s, color .15s; }
+button:disabled { cursor: not-allowed; }
+.card-anim { transition: box-shadow .2s, border-color .2s; animation: fadeIn 0.4s; }
+.card-anim:hover { box-shadow: var(--sombra-hover); }
 .pop { display: inline-block; animation: pop 0.3s; }
 @keyframes fadeIn { from { opacity: 0; } }
 @keyframes pop { 50% { transform: scale(1.5); } }
+
+/* ===== Catálogo (clases book-* de BookCard.jsx) ===== */
+.book-link {
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--arena);
+  border-radius: var(--radio-tarjeta);
+  color: var(--tinta);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.book-link:hover { border-color: var(--acento); box-shadow: var(--sombra-hover); transform: translateY(-2px); color: var(--tinta); }
+.book-link:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+.book-stage {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--arena);
+}
+.book-cover { display: block; width: 100%; height: 100%; object-fit: cover; }
+.book-genre {
+  color: var(--acento);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.book-title { font-size: 1.2rem; line-height: 1.25; }
+.book-link strong { font-variant-numeric: tabular-nums; }
+.book-link .bi-arrow-right { color: var(--acento); transition: transform .2s; }
+.book-link:hover .bi-arrow-right { transform: translateX(3px); }
+
+/* Paginación */
+main nav[aria-label="Paginación del catálogo"] { color: var(--texto-suave); }
+
+/* ===== Detalle del libro ===== */
+main article img.img-fluid {
+  --bs-border-radius: 10px;             /* .rounded y .shadow-sm de Bootstrap leen estas variables */
+  --bs-box-shadow-sm: 0 10px 28px rgba(31, 42, 68, .16);
+}
+main article .lead { font-family: var(--fuente-titulo); font-style: italic; font-size: 1.3rem; color: var(--acento); }
+main article dl dt {
+  color: var(--texto-suave);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+main article .fs-4 { font-variant-numeric: tabular-nums; }
